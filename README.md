@@ -119,4 +119,4 @@ See Step by step above. The layout:
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Linked libraries and their licenses are listed in [PROVENANCE.md](PROVENANCE.md). No GPL code.
+MIT, see [LICENSE](LICENSE). Linked libraries and their licenses are listed in [PROVENANCE.md](PROVENANCE.md); their notices are in [THIRD_PARTY.md](THIRD_PARTY.md). No GPL code.

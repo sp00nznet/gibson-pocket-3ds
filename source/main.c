@@ -172,7 +172,7 @@ static void start_session(void) {
 	state = S_SESSION;
 	ui_panel = PANEL_KEYS;
 	aptSetSleepAllowed(false);   // keep the line up with the lid shut
-	snprintf(status, sizeof status, "%s@%s", h->user, h->name);
+	snprintf(status, sizeof status, "%s@%s   START+SELECT hangs up", h->user, h->name);
 	autolog("state session %s", h->name);
 }
 
@@ -219,6 +219,7 @@ static void auto_load(void) {
 		auto_lines[auto_n++] = strdup(line);
 	}
 	fclose(f);
+	remove(GP_DIR "/auto.txt");   // one run only: a forgotten script can't trust host keys on a later start
 	autolog_f = fopen(GP_DIR "/log.txt", "w");
 	autolog("autopilot %d lines", auto_n);
 }

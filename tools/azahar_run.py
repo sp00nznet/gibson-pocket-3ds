@@ -75,8 +75,11 @@ shot after-vim
 screen
 type seq 1 400 | less\r
 wait 1500
-type
+key Sym
+key Down
+key Sym
 wait 800
+screen
 shot less
 type q
 wait 800
@@ -134,7 +137,7 @@ SCRIPTS = {
 EXPECT = {
     "typing": [r"\| the quick brown fox jumps over the lazy dog 0123456789"],
     "firstusable": [r"state keyprompt", r"state session", r"\| 30 80", r"shot htop", r"\| hello from the pocket",
-                    r"zoom 66x24", r"\^C", r"state hosts"],
+                    r"zoom 66x24", r"\^C", r"state hosts", r"(?m)\| 5[0-9]$"],   # the last: less paged down
     "badkey": [r"\| HOST KEY CHANGED", r"state hosts \(refused"],
     "badpass": [r"login failed"],
     "noanswer": [r"no answer from|connect failed"],
