@@ -317,6 +317,7 @@ int main(void) {
 	C3D_Init(C3D_DEFAULT_CMDBUF_SIZE);
 	C2D_Init(8192);
 	C2D_Prepare();
+	C2D_SetTintMode(C2D_TintMult);   // the glyph atlas is white: multiply gives exactly the palette color
 	top = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
 	bot = C2D_CreateScreenTarget(GFX_BOTTOM, GFX_LEFT);
 	beta_init("gibson-pocket");

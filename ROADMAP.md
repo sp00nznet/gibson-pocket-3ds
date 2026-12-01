@@ -20,5 +20,5 @@
 - Scrollback search. Copying a screen region.
 - Redraw only the rows that changed, for battery.
 - Old 3DS tuning.
-- The art director's pass on the real screenshots (the city's alpha is the number most likely to move).
+- Drop the city alpha to 0.30 while the alternate screen is up (htop, vim, less): the art director's flagged number.
 - newlib: paste COPYING.NEWLIB into THIRD_PARTY.md before any copy goes outside the two devs (legal, 2026-12-01).

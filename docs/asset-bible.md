@@ -43,3 +43,6 @@ Bottom screen UI always 5x8. No antialiasing, no scaling.
 ## Gates
 - Palette check: every pixel of a screenshot is one of the six colors or a city blend of DIM over BG.
 - Flash: ALERT flashes <= 2.5 Hz (as gibson.gd FLASH).
+
+- **No #ffffff anywhere** (2026-12-01): HI is e8efe6. Pure white in a capture means the glyph tint broke (or the
+  capture came from Azahar Vulkan, which draws tinted glyphs white; capture with the software renderer).

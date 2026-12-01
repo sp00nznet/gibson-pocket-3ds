@@ -131,6 +131,7 @@ static void draw_cell(const VTermScreenCell *cell, float x, float y, Font *f, bo
 	if (is_cursor) { bg = P_TEXT; fg = P_BG; }
 	float w = f->cw * (cell->width > 1 ? cell->width : 1);
 	if (pass == 0 && bg) C2D_DrawRectSolid(x, y, 0.4f, w, f->ch, bg);
+	else if (pass == 0 && cell->chars[0] && cell->chars[0] != ' ') C2D_DrawRectSolid(x, y, 0.4f, w, f->ch, P_BG);   // the city never runs behind a character
 	if (pass == 1 && !cell->attrs.conceal && cell->chars[0]) font_glyph(f, cell->chars[0], x, y, fg);
 	if (pass == 2 && cell->attrs.underline) C2D_DrawRectSolid(x, y + f->ch - 1, 0.5f, w, 1, fg);
 }

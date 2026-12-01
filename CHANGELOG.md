@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-01
+
+### Fixed
+- Glyphs use citro2d's multiply tint (`C2D_TintMult`), so they come out in exactly the palette color.
+- The city no longer runs behind a character: every cell holding one gets a BG rect (art director's sign-off).
+- The autopilot script is deleted after it's read, so a forgotten `auto.txt` can't trust host keys on a later start.
+- The status line says START+SELECT hangs up.
+
+### Changed
+- Screenshots re-captured on Azahar's software renderer (Vulkan shows tinted glyphs as white).
+
 ## [0.1.0] - 2026-12-01
 
 First usable.

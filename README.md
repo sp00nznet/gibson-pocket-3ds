@@ -12,7 +12,7 @@ Notes and plan: game-ideas [`ideas/3ds.md`](https://github.com/sp00nznet/game-id
 
 ## Status
 
-**0.1.0, first usable (alpha).** In Azahar 2126.2 it connects to a real OpenSSH 10 server
+**0.1.1, first usable (alpha).** In Azahar 2126.2 it connects to a real OpenSSH 10 server
 (the lab's Debian 13 VM): it checks and saves the host key, logs in with a password, and runs bash, htop, vim, less
 and tmux correctly. The touch keyboard, D-pad, L = Ctrl and R = Shift all work, and so does the L+R zoom (the
 server sees the resize). SPECS and NET update live, and the app goes back to HOSTS when the session ends. Proven by
@@ -59,7 +59,9 @@ Real captures, taken from the console's own framebuffer in Azahar against the la
 4. Try it in Azahar: open `gibson-pocket.3dsx`, or run `python tools/azahar_run.py title`.
 
 Trip-ups: a clone without `--recursive` fails at `make deps` (the submodules are empty). If Azahar says "OpenGL
-not available" (a locked or remote desktop), set `AZAHAR_API=2` for the runner, which switches it to Vulkan.
+not available" (a locked or remote desktop), set `AZAHAR_API=0` for the runner. That switches it to the software
+renderer, which matches the hardware's colors. Avoid Vulkan (`2`) for screenshots: Azahar 2126.2's Vulkan renderer draws
+citro2d's tinted glyphs as white.
 
 ## Usage
 
