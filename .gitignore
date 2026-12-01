@@ -1,0 +1,20 @@
+# build output
+build/
+*.3dsx
+*.elf
+*.smdh
+*.map
+third_party/out/
+third_party/*-3ds/*.a
+third_party/*-3ds/*.o
+# never commit: keys, hosts with passwords, known_hosts, secrets, agent files
+*.key
+*.pem
+id_*
+hosts.cfg
+known_hosts
+.env
+*.env
+lab.env
+CLAUDE.md
+.claude/

@@ -1,0 +1,9 @@
+// GIBSON's six colors (too-many-packets scripts/gibson.gd, 2026-11-01) and nothing else; docs/asset-bible.md.
+#pragma once
+#include <citro2d.h>
+#define P_BG     C2D_Color32(0x0a, 0x0f, 0x0c, 0xff)
+#define P_TEXT   C2D_Color32(0x7f, 0xe0, 0x8a, 0xff)
+#define P_DIM    C2D_Color32(0x2e, 0x5a, 0x36, 0xff)
+#define P_AMBER  C2D_Color32(0xe0, 0xb8, 0x4a, 0xff)
+#define P_ALERT  C2D_Color32(0xe0, 0x4a, 0x3a, 0xff)
+#define P_HI     C2D_Color32(0xe8, 0xef, 0xe6, 0xff)
