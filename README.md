@@ -7,13 +7,10 @@ black over one slow wireframe city on the top screen, and a touch keyboard on th
 live panels for the remote box (SPECS, NET), your saved hosts (HOSTS) and NYX, the sysop. It is the pocket sibling
 of GIBSON and reports to it. A free tool, not sold.
 
-Notes and plan: game-ideas [`ideas/3ds.md`](https://github.com/sp00nznet/game-ideas/blob/main/ideas/3ds.md), row 35
-("GIBSON, pocket").
-
 ## Status
 
 **0.1.1, first usable (alpha).** In Azahar 2126.2 it connects to a real OpenSSH 10 server
-(the lab's Debian 13 VM): it checks and saves the host key, logs in with a password, and runs bash, htop, vim, less
+(a Debian 13 VM): it checks and saves the host key, logs in with a password, and runs bash, htop, vim, less
 and tmux correctly. The touch keyboard, D-pad, L = Ctrl and R = Shift all work, and so does the L+R zoom (the
 server sees the resize). SPECS and NET update live, and the app goes back to HOSTS when the session ends. Proven by
 `tools/azahar_run.py` (below).
@@ -25,7 +22,7 @@ and scrollback search. See [ROADMAP.md](ROADMAP.md).
 
 ## Screenshots
 
-Real captures, taken from the console's own framebuffer in Azahar against the lab's sshd (top screen over bottom):
+Real captures, taken from the console's own framebuffer in Azahar against a Debian sshd (top screen over bottom):
 
 | htop, KEYS | htop, SPECS | htop, NET |
 |---|---|---|
@@ -40,8 +37,9 @@ Real captures, taken from the console's own framebuffer in Azahar against the la
 ### Quick start (on the console)
 
 1. You need a New 3DS or New 2DS XL running homebrew (Luma3DS plus the Homebrew Launcher), and Wi-Fi.
-2. If you have PULLDOWN (shelf-3ds), open it and pick **gibson-pocket**. Otherwise copy `gibson-pocket.3dsx` from
-   the builds folder (`https://builds.example.net:8443/builds/gibson-pocket-3ds/`) to `sdmc:/3ds/` on the SD card.
+2. Download `gibson-pocket.zip` from [Releases](https://github.com/sp00nznet/gibson-pocket-3ds/releases) and copy
+   `gibson-pocket.3dsx` from it to `sdmc:/3ds/` on the SD card. (Every push also builds one: Actions, latest run,
+   the `gibson-pocket` artifact.)
 3. Start it from the Homebrew Launcher. The first run writes `sdmc:/3ds/gibson-pocket/hosts.cfg` with one example line.
 4. Edit `hosts.cfg` on the SD card (or over FTP) so it lists your own boxes (format below).
 5. Start it again, tap a host on **HOSTS**, check the fingerprint it shows against your server
@@ -54,8 +52,9 @@ Real captures, taken from the console's own framebuffer in Azahar against the la
    image (devkitARM, libctru, citro2d/citro3d, and the `3ds-mbedtls` 2.28 portlib).
 2. `git clone --recursive https://github.com/sp00nznet/gibson-pocket-3ds` (or `git submodule update --init`
    afterwards). This pulls in libssh2 1.11.1 and libvterm.
-3. `NOPUB=1 ./build.sh` builds `gibson-pocket.3dsx` (about 1 MB) in the container. A plain `./build.sh` also copies
-   it to `F:/builds/gibson-pocket-3ds/<version>/` and to the PULLDOWN share (`/y/releases/3ds/gibson-pocket/`).
+3. `NOPUB=1 ./build.sh` builds `gibson-pocket.3dsx` (about 1 MB) in the container. (Without `NOPUB` it also copies
+   the build to the maintainer's builds folder and share.) Inside the image, the same build is
+   `make deps && make`, which is what CI runs (`.github/workflows/build.yml`).
 4. Try it in Azahar: open `gibson-pocket.3dsx`, or run `python tools/azahar_run.py title`.
 
 Trip-ups: a clone without `--recursive` fails at `make deps` (the submodules are empty). If Azahar says "OpenGL
@@ -94,10 +93,9 @@ citro2d's tinted glyphs as white.
 
 SPECS and NET come from a second SSH exec channel every 2 s (`/proc/loadavg`, `/proc/meminfo`, `df`, `/proc/net/dev`,
 `/proc/stat`), so they need a Linux server. With the lid shut in a session the console doesn't sleep and the
-backlights go off, so the link stays up (unproven on hardware). Logs go to `sdmc:/3ds/beta/logs/gibson-pocket/`
-(BETA LINE), and PULLDOWN uploads them.
+backlights go off, so the link stays up (unproven on hardware). Logs go to `sdmc:/3ds/beta/logs/gibson-pocket/`.
 
-**Proof runs** (Windows, Azahar 2126.2 at `F:/tools/azahar`, a test user on an sshd):
+**Proof runs** (Windows, a portable Azahar 2126.2 at the paths at the top of `tools/azahar_run.py`, a test user on an sshd):
 
     python tools/azahar_run.py firstusable --host <ip> --user <user> --pwfile <file>   # host key, htop, vim, less, tmux, Ctrl+C, zoom, panels, exit
     python tools/azahar_run.py badkey  --host <ip> --user <user>   # a changed host key is refused

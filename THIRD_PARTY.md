@@ -2,8 +2,7 @@
 
 GIBSON POCKET's own code is ours, MIT (LICENSE). libssh2 and libvterm are built from git submodules;
 the rest are linked statically by devkitARM from the installed toolchain and portlibs (see PROVENANCE.md).
-Ship this file and LICENSES/ next to any .3dsx handed to anyone outside the two devs.
-Checked by legal on 2026-12-01 (notebook `license-devkitpro-3ds.md`).
+Ship this file and LICENSES/ next to any .3dsx (the release zip does).
 
 | Library | License | Notes |
 |---|---|---|
@@ -11,7 +10,7 @@ Checked by legal on 2026-12-01 (notebook `license-devkitpro-3ds.md`).
 | [libvterm](https://www.leonerd.org.uk/code/libvterm/) (neovim/libvterm @ 934bc2f) | MIT | terminal emulation; notice below |
 | [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) 2.28.8 (devkitPro `3ds-mbedtls`) | Apache-2.0 (taken under Apache; upstream is Apache-2.0 OR GPL-2.0-or-later) | crypto for libssh2; unmodified; full text in `LICENSES/Apache-2.0.txt` |
 | [libctru](https://github.com/devkitPro/libctru), [citro2d](https://github.com/devkitPro/citro2d), [citro3d](https://github.com/devkitPro/citro3d) | zlib | 3DS system, graphics |
-| newlib (devkitARM's C library) | BSD-style (`COPYING.NEWLIB`) | paste its notices from `$DEVKITPRO` / [COPYING.NEWLIB](https://github.com/mirror/newlib-cygwin/blob/master/COPYING.NEWLIB) before the first outside copy |
+| newlib (devkitARM's C library) | BSD-style (`COPYING.NEWLIB`) | full text in `LICENSES/COPYING.NEWLIB` |
 | libgcc | GPL-3.0 with the GCC Runtime Library Exception | linking doesn't make the app GPL |
 | X11 misc-fixed 5x8, 6x10 fonts | public domain ("Public domain font.  Share and enjoy.") | `data/*.bdf` |
 

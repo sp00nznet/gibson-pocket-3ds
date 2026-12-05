@@ -49,7 +49,7 @@ static const char HOSTS_SEED[] =
 	"# Leave pass= out and it asks every time (a password here sits in plain text on the SD card).\n"
 	"# Keys: ssh-keygen -m PEM -t rsa -f pocket   (PEM only), copy 'pocket' here, add key=pocket.\n"
 	"# An example; change it to your own box:\n"
-	"mybox 192.168.1.10 22 root\n";
+	"mybox 192.168.1.10 22 pi\n";
 
 static void load_hosts(void) {
 	FILE *f = fopen(GP_DIR "/hosts.cfg", "r");

@@ -13,7 +13,7 @@ Everything in this repo, where it came from, and its license. No GPL or LGPL cod
 | citro2d, citro3d | devkitarm image | zlib | toolchain |
 | newlib / libgcc | devkitARM | BSD-style / GCC runtime exception | toolchain |
 
-mpg123 (LGPL) and every other portlib aren't linked (see `factory/notebook/license-devkitpro-3ds.md`).
+mpg123 (LGPL) and every other portlib aren't linked.
 
 ## Data
 

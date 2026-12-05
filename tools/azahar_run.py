@@ -1,9 +1,9 @@
 """Drive GIBSON POCKET in Azahar against a real sshd and keep the proof (after ashcombe-3ds/tools/azahar_run.py).
 
-    python tools/azahar_run.py firstusable --host 192.168.1.10 --user gibsontest --pwfile <file>
-    python tools/azahar_run.py badkey      --host 192.168.1.10 --user gibsontest --pwfile <file>
-    python tools/azahar_run.py badpass     --host 192.168.1.10 --user gibsontest
-    python tools/azahar_run.py noanswer    (dials a LAN address nobody answers on)
+    python tools/azahar_run.py firstusable --host <ip> --user <user> --pwfile <file>
+    python tools/azahar_run.py badkey      --host <ip> --user <user> --pwfile <file>
+    python tools/azahar_run.py badpass     --host <ip> --user <user>
+    python tools/azahar_run.py noanswer    (dials 192.0.2.1, TEST-NET, where nobody answers)
     python tools/azahar_run.py title --secs 10
 
 Writes hosts.cfg (with the password, in the emulator's own SD card only, never in the repo) and auto.txt into
@@ -198,7 +198,7 @@ def from_bmp(bmp, png):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=list(SCRIPTS) + ["title"])
-    ap.add_argument("--host", default="192.168.1.10")
+    ap.add_argument("--host", default="192.0.2.1")   # TEST-NET; pass your sshd
     ap.add_argument("--port", type=int, default=22)
     ap.add_argument("--user", default="gibsontest")
     ap.add_argument("--pwfile", help="a file holding the test password (kept out of the repo)")
@@ -215,8 +215,11 @@ def main():
     if a.mode in ("firstusable", "badpass"):
         kh.unlink(missing_ok=True)
     if a.mode == "badkey":   # the same host, someone else's real key
-        other = subprocess.run(["ssh-keyscan", "-t", "ecdsa", "192.168.1.10"], capture_output=True, text=True).stdout
-        key = next(l for l in other.splitlines() if not l.startswith("#")).split(None, 1)[1]
+        k = d / "otherkey"
+        for f in (k, k.with_suffix(".pub")):
+            f.unlink(missing_ok=True)
+        subprocess.run(["ssh-keygen", "-q", "-t", "ecdsa", "-N", "", "-f", str(k)], check=True)
+        key = " ".join(k.with_suffix(".pub").read_text().split()[:2])
         kh.write_text(f"{a.host} {key}\n")
     auto = d / "auto.txt"
     if a.mode == "title":

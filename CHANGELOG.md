@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-05
+
+### Added
+- GitHub Actions builds the .3dsx on every push and PR. A `v*` tag publishes a release zip containing the .3dsx,
+  the example hosts.cfg and the license notices.
+- `LICENSES/COPYING.NEWLIB` (newlib's notices, needed for binary releases).
+
+### Changed
+- The first-run hosts.cfg example is a generic `mybox 192.168.1.10 22 pi`.
+- `azahar_run.py badkey` makes its own throwaway key instead of scanning a second host.
+
 ## [0.1.1] - 2026-12-01
 
 ### Fixed
