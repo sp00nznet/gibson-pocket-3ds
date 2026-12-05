@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Tagged releases are full releases, not prereleases: 0.1.2 runs on a real console.
+
 ## [0.1.2] - 2026-12-05
 
 ### Added

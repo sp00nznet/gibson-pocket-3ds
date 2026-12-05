@@ -40,6 +40,6 @@ jobs:
       - run: |
           cd dist && zip -r ../gibson-pocket.zip . && cd ..
           gh release create "$GITHUB_REF_NAME" gibson-pocket.zip dist/gibson-pocket.3dsx \
-            --repo "$GITHUB_REPOSITORY" --title "GIBSON POCKET $GITHUB_REF_NAME" --generate-notes --prerelease
+            --repo "$GITHUB_REPOSITORY" --title "GIBSON POCKET $GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

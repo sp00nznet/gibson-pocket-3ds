@@ -9,14 +9,14 @@ of GIBSON and reports to it. A free tool, not sold.
 
 ## Status
 
-**0.1.1, first usable (alpha).** In Azahar 2126.2 it connects to a real OpenSSH 10 server
+**0.1.2, first usable (alpha).** In Azahar 2126.2 it connects to a real OpenSSH 10 server
 (a Debian 13 VM): it checks and saves the host key, logs in with a password, and runs bash, htop, vim, less
 and tmux correctly. The touch keyboard, D-pad, L = Ctrl and R = Shift all work, and so does the L+R zoom (the
 server sees the resize). SPECS and NET update live, and the app goes back to HOSTS when the session ends. Proven by
 `tools/azahar_run.py` (below).
 
-**Not yet run on real hardware.** The lid-shut behavior (sleep held off, backlights off) is written but unproven,
-because Azahar has no lid. Key auth from an SD-card file is written but hasn't been tested end to end. Not in this
+**Runs on a real console** (tried on hardware, 2026-12-05). The lid-shut behavior (sleep held off, backlights off)
+hasn't been checked on purpose yet. Key auth from an SD-card file is written but hasn't been tested end to end. Not in this
 build: generating a key on the console, NYX chat with a local model (canned lines only), dial/scan/nfo/red alert,
 and scrollback search. See [ROADMAP.md](ROADMAP.md).
 
