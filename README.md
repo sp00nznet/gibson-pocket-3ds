@@ -111,10 +111,9 @@ See Step by step above. The layout:
 
 - `source/`: the app (C). `main.c` (states, input, autopilot), `term.c` (libvterm, scrollback, colors), `ssh.c`
   (libssh2), `ui.c` (keyboard and panels), `city.c` (the wireframe), `font.c` (BDF fonts to a GPU atlas),
-  `betaline.h` (copied unchanged from shelf-3ds).
+  `betaline.h` (shared with our other 3DS apps).
 - `third_party/libssh2-src`, `third_party/libvterm-src`: submodules. `third_party/libssh2-3ds`,
-  `third_party/libvterm-3ds`: small Makefiles that build them as static libs for the 3DS (the pattern of shelf-3ds's
-  `third_party/libnfs-3ds`).
+  `third_party/libvterm-3ds`: small Makefiles that build them as static libs for the 3DS.
 - `data/`: the misc-fixed 5x8 and 6x10 BDF fonts (public domain), parsed at startup.
 
 ## License
